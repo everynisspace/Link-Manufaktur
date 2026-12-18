@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufaktur BBPVP Serang</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --primary: #1557A6;
+    --secondary: #3284DF;
+    --dark: #12365F;
+    --text: #344B65;
+    --muted: #8295AB;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #EAF3FF, #F7FAFF, #E2EEFF);
+    color: var(--text);
+    overflow-x: hidden;
+    position: relative;
+}
+
+.background-shape {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.shape-1 {
+    width: 350px;
+    height: 350px;
+    background: #C8E0FF;
+    top: -150px;
+    right: -100px;
+    filter: blur(3px);
+    opacity: .6;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    background: #D5E8FF;
+    bottom: -100px;
+    left: -120px;
+    filter: blur(3px);
+    opacity: .7;
+}
+
+.container {
+    width: min(100% - 36px, 680px);
+    margin: auto;
+    padding: 55px 0 30px;
+}
+
+/* PROFILE */
+
+.profile {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeUp .7s ease both;
+}
+
+.logo {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #1557A6, #3D91ED);
+    border-radius: 26px;
+    color: white;
+    font-size: 36px;
+    box-shadow: 0 12px 30px #1557A640;
+}
+
+.subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+.profile h1 {
+    font-size: clamp(30px, 7vw, 43px);
+    line-height: 1.25;
+    margin: 13px 0;
+    color: var(--dark);
+    font-weight: 800;
+}
+
+.profile h1 span {
+    color: var(--secondary);
+}
+
+.profile > p {
+    max-width: 420px;
+    margin: 0 auto;
+    color: #71849B;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    color: var(--primary);
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px #1557A615;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* SECTION */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading > span {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--secondary);
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    color: var(--dark);
+    margin: 4px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* LINK CARDS */
+
+.link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.link-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px 19px;
+    min-height: 180px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, .9);
+    border: 1px solid #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #234D7810;
+    transition: .3s ease;
+    animation: fadeUp .6s ease both;
+}
+
+.link-card:hover {
+    transform: translateY(-6px);
+    border-color: #B7D7FF;
+    box-shadow: 0 14px 30px #1557A620;
+}
+
+.card-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 20px;
+}
+
+.blue { color: #2563EB; background: #E7F0FF; }
+.cyan { color: #0891B2; background: #E0F7FC; }
+.purple { color: #7C3AED; background: #F0EAFE; }
+.orange { color: #EA8A25; background: #FFF1E0; }
+.green { color: #16A36A; background: #E1F8EC; }
+.pink { color: #DB4C91; background: #FCE9F3; }
+
+.card-content h3 {
+    font-size: 13px;
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.card-content p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #8798AB;
+}
+
+.arrow {
+    position: absolute;
+    top: 23px;
+    right: 19px;
+    font-size: 12px;
+    color: #A9BED7;
+    transition: .3s;
+}
+
+.link-card:hover .arrow {
+    color: var(--primary);
+    transform: translate(3px, -3px);
+}
+
+.link-card:nth-child(2) { animation-delay: .08s; }
+.link-card:nth-child(3) { animation-delay: .16s; }
+.link-card:nth-child(4) { animation-delay: .24s; }
+.link-card:nth-child(5) { animation-delay: .32s; }
+.link-card:nth-child(6) { animation-delay: .40s; }
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.footer-line {
+    width: 45px;
+    height: 3px;
+    background: #8DBCF0;
+    border-radius: 10px;
+    margin: 0 auto 18px;
+}
+
+footer p {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+footer span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .container {
+        width: min(100% - 28px, 400px);
+        padding-top: 40px;
+    }
+
+    .profile {
+        margin-bottom: 38px;
+    }
+
+    .logo {
+        width: 76px;
+        height: 76px;
+        font-size: 30px;
+    }
+
+    .link-grid {
+        gap: 10px;
+    }
+
+    .link-card {
+        min-height: 175px;
+        padding: 17px 14px;
+        border-radius: 17px;
+    }
+
+    .card-content h3 {
+        font-size: 12px;
+    }
+
+    .card-content p {
+        font-size: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-shape shape-1"></div>
+<div class="background-shape shape-2"></div>
+
+<main class="container">
+
+    <header class="profile">
+
+        <div class="logo">
+            <i class="fa-solid fa-industry"></i>
+        </div>
+
+        <span class="subtitle">
+            BALAI BESAR PELATIHAN VOKASI DAN PRODUKTIVITAS
+        </span>
+
+        <h1>
+            Manufaktur<br>
+            <span>BBPVP Serang</span>
+        </h1>
+
+        <p>
+            Membangun SDM kompeten dan produktif melalui
+            pelatihan vokasi bidang manufaktur.
+        </p>
+
+        <div class="social-links">
+            <a href="https://bbpvpserang.kemnaker.go.id/" target="_blank" aria-label="Website">
+                <i class="fa-solid fa-globe"></i>
+            </a>
+
+            <a href="https://www.instagram.com/bbpvp_serang/" target="_blank" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </div>
+
+    </header>
+
+    <section class="links-section">
+
+        <div class="section-heading">
+            <span>EXPLORE</span>
+            <h2>Temukan Informasi</h2>
+            <p>Akses informasi dan layanan Manufaktur BBPVP Serang.</p>
+        </div>
+
+  
+<div class="link-grid">
+
+    <!-- 1. WEBSITE UTAMA -->
+    <a href="https://bbpvpserang.kemnaker.go.id/"
+       target="_blank" class="link-card">
+        <div class="card-icon blue">
+            <i class="fa-solid fa-globe"></i>
+        </div>
+        <div class="card-content">
+            <h3>Website Utama</h3>
+            <p>Kunjungi website resmi BBPVP Serang untuk informasi dan layanan.</p>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <!-- 2. DATA INVENTARIS -->
+    <a href="https://inventaris-manufaktur-bbpvpserang.vercel.app/"
+       target="_blank" class="link-card">
+        <div class="card-icon cyan">
+            <i class="fa-solid fa-boxes-stacked"></i>
+        </div>
+        <div class="card-content">
+            <h3>Data Inventaris</h3>
+            <p>Akses informasi dan pengelolaan data inventaris barang.</p>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <!-- 3. DATA PESERTA -->
+    <a href="https://pelatihan-manufaktur-bbpvpserang.vercel.app/"
+       target="_blank" class="link-card">
+        <div class="card-icon purple">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="card-content">
+            <h3>Data Peserta</h3>
+            <p>Akses informasi dan database peserta pelatihan manufaktur.</p>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <!-- 4. FILE LOGO -->
+    <a href="LINK_FILE_LOGO"
+       target="_blank" class="link-card">
+        <div class="card-icon orange">
+            <i class="fa-solid fa-image"></i>
+        </div>
+        <div class="card-content">
+            <h3>Logo Manufaktur</h3>
+            <p>Lihat dan unduh file logo resmi Manufaktur BBPVP Serang.</p>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+</div>
+
+
+    </section>
+
+    <footer>
+        <div class="footer-line"></div>
+        <p>© 2026 Manufaktur BBPVP Serang</p>
+        <span>Kompeten • Produktif • Profesional</span>
+    </footer>
+
+</main>
+
+<script>
+// Animasi saat card terlihat di layar
+const cards = document.querySelectorAll('.link-card');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, { threshold: 0.1 });
+
+cards.forEach(card => observer.observe(card));
+
+// Peringatan jika link belum diisi
+cards.forEach(card => {
+    card.addEventListener('click', function(e) {
+        if (this.getAttribute('href') === '#') {
+            e.preventDefault();
+            alert('Link halaman ini belum tersedia.');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
